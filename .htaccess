@@ -21,11 +21,6 @@ Options -Indexes
     Header append Vary Accept-Encoding
 </IfModule>
 
-<IfModule mod_headers.c>
-    SetEnvIf Request_URI "^/public/assets/CV\.pdf$" NOINDEX_CV
-    Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX_CV
-</IfModule>
-
 <IfModule mod_expires.c>
     # Active le module Expires pour gérer la mise en cache
     ExpiresActive On
