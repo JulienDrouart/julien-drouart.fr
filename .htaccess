@@ -21,16 +21,17 @@ Options -Indexes
 <IfModule mod_headers.c>
     # Ajoute les encodages acceptés dans les en-têtes de réponse
     Header append Vary Accept-Encoding
-    <Files "CV.pdf">
-        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-        Header set Pragma "no-cache"
-        Header set Expires "0"
-    </Files>
 </IfModule>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^public/assets/CV\.pdf$ - [G,L]
+    RewriteRule ^/?public/assets/CV\.pdf$ - [G,L,E=no_cache:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" "env=no_cache"
+    Header always set Pragma "no-cache" "env=no_cache"
+    Header always set Expires "0" "env=no_cache"
 </IfModule>
 
 <IfModule mod_expires.c>
