@@ -29,9 +29,9 @@ Options -Indexes
 </IfModule>
 
 <IfModule mod_headers.c>
-    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" "env=no_cache"
-    Header always set Pragma "no-cache" "env=no_cache"
-    Header always set Expires "0" "env=no_cache"
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" "expr=%{ENV:no_cache} == '1'"
+    Header always set Pragma "no-cache" "expr=%{ENV:no_cache} == '1'"
+    Header always set Expires "0" "expr=%{ENV:no_cache} == '1'"
 </IfModule>
 
 <IfModule mod_expires.c>
