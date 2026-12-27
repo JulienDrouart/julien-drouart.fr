@@ -1,3 +1,5 @@
+RewriteOptions inherit
+
 # BEGIN Protection git
 RedirectMatch 404 "/\.git$"
 RedirectMatch 404 "/\.git/"
@@ -19,6 +21,11 @@ Options -Indexes
 <IfModule mod_headers.c>
     # Ajoute les encodages acceptés dans les en-têtes de réponse
     Header append Vary Accept-Encoding
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/assets/CV\.pdf$ - [G,L]
 </IfModule>
 
 <IfModule mod_expires.c>
