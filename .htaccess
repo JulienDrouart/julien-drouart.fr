@@ -25,7 +25,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^/?public/assets/CV\.pdf$ - [G,L,E=no_cache:1]
+    RewriteRule ^/?(public/)?assets/CV\.pdf$ https://julien-drouart.fr/ [R=302,L,E=no_cache:1]
 </IfModule>
 
 <IfModule mod_headers.c>
